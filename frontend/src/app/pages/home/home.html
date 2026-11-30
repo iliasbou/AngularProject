@@ -1,0 +1,112 @@
+<section class="hero-section">
+  <div class="hero-container">
+    <div class="hero-content">
+      <span class="hero-label">
+        Νέα Συλλογή 2026
+      </span>
+
+      <h1>
+        Η μόδα ξεκινά από τη δική σου
+        <span>Ταυτότητα</span>
+      </h1>
+
+      <p>
+        Ανακάλυψε μοντέρνα ανδρικά και γυναικεία ρούχα
+      </p>
+
+      <div class="hero-actions">
+        <a
+          routerLink="/products"
+          class="primary-button">
+          Δες τα προϊόντα
+        </a>
+
+        <a
+          routerLink="/women"
+          class="secondary-button">
+          Νέα Συλλογή
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="visual-card">
+        <span class="visual-label">
+          Urban Collection
+        </span>
+      </div>
+
+      <div class="visual-text">
+        <strong>STYLE</strong>
+        <span>WITHOUT LIMITS</span>
+      </div>
+
+      <div class="discount-badge">
+        <strong>-20%</strong>
+        <span>Νέα Συλλογή</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED PRODUCTS -->
+<section class="featured-products">
+  <div class="container">
+    <div class="section-heading">
+      <div>
+        <p class="section-featured-paragraph">
+          Επιλεγμένα για εσένα
+        </p>
+
+        <h2>
+          Δημοφιλή Προϊόντα
+        </h2>
+      </div>
+
+      <p class="section-description">
+        Ανακάλυψε κομμάτια που συνδυάζουν άνεση και ποιότητα.
+      </p>
+    </div>
+
+    @if (isLoading()) {
+      <div class="empty-products">
+        <p>Φόρτωση προϊόντων...</p>
+      </div>
+    } @else if (loadError()) {
+      <div class="empty-products">
+        <p>Δεν ήταν δυνατή η φόρτωση των προϊόντων.</p>
+      </div>
+    } @else if (featuredProducts().length > 0) {
+      <div class="products-grid">
+        @for (product of featuredProducts(); track product.id) {
+          <app-product-card [product]="product"></app-product-card>
+        }
+      </div>
+    } @else {
+      <div class="empty-products">
+        <h3>Δεν υπάρχουν διαθέσιμα προϊόντα</h3>
+        <p>Τα νέα προϊόντα μας θα εμφανιστούν σύντομα.</p>
+      </div>
+    }
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section class="benefits-section">
+  <div class="hero-benefits">
+    <div class="benefit-item">
+      <strong>Δωρεάν</strong>
+      <span>Αποστολή άνω των 60 &euro;</span>
+    </div>
+
+    <div class="benefit-item">
+      <strong>14 ημέρες</strong>
+      <span>Δυνατότητα επιστροφής</span>
+    </div>
+
+    <div class="benefit-item">
+      <strong>100%</strong>
+      <span>Ασφαλείς πληρωμές</span>
+    </div>
+  </div>
+</section>

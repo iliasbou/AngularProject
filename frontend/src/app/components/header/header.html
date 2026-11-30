@@ -1,0 +1,81 @@
+<header class="site-header">
+
+    <div class="header-container">
+
+        <a
+            routerLink="/"
+            class="site-logo"
+            aria-label="Επιστροφή στην αρχική σελίδα"
+        >
+            URBAN<span>WEAR</span>
+        </a>
+
+
+        <nav
+            class="main-navigation"
+            aria-label="Κεντρικό Μενού"
+        >
+
+            <a
+                routerLink="/"
+                routerLinkActive="active"
+                [routerLinkActiveOptions]="{ exact: true }"
+            >
+                Αρχική
+            </a>
+
+            <a
+                routerLink="/products"
+                routerLinkActive="active"
+            >
+                Προϊόντα
+            </a>
+
+            <a
+                routerLink="/men"
+                routerLinkActive="active"
+            >
+                Ανδρικά
+            </a>
+
+            <a
+                routerLink="/women"
+                routerLinkActive="active"
+            >
+                Γυναικεία
+            </a>
+
+        </nav>
+
+
+        <div class="header-actions">
+
+            <a
+                routerLink="/favorites"
+                class="header-action"
+                aria-label="Αγαπημένα Προϊόντα"
+            >
+                ♡
+            </a>
+
+
+            <a
+                routerLink="/cart"
+                class="header-action cart-action"
+                aria-label="Καλάθι Αγορών"
+            >
+                🛒
+
+                @if(cartService.totalQuantity() > 0){
+                    <span class="cart-badge">
+                        {{cartService.totalQuantity( )}}
+                    </span>
+                }
+
+            </a>
+
+        </div>
+
+    </div>
+
+</header>

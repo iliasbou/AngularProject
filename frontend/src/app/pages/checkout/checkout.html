@@ -1,0 +1,461 @@
+
+<div class="checkout-page">
+
+  <div class="checkout-container">
+
+    @if (orderCompleted) {
+
+      <!-- Επιτυχής ολοκλήρωση παραγγελίας -->
+      <section class="order-success">
+
+        <div class="success-icon">✓</div>
+
+        <h1>Η παραγγελία ολοκληρώθηκε!</h1>
+
+        <p>
+          Ευχαριστούμε για την παραγγελία σας.
+          Τα στοιχεία της καταχωρήθηκαν στην εφαρμογή.
+        </p>
+
+        <div class="success-details">
+
+          <div class="detail-row">
+            <span>Αριθμός παραγγελίας</span>
+            <strong>{{ orderNumber }}</strong>
+          </div>
+
+          <div class="detail-row">
+            <span>Συνολικό ποσό</span>
+            <strong>
+                {{ completeOrderTotal | currency:'EUR':'symbol':'1.2-2' }}
+            </strong>
+          </div>
+
+        </div>
+
+        <a routerLink="/products" class="primary-btn">
+          Συνέχεια αγορών
+        </a>
+
+      </section>
+
+    } @else {
+
+      <!-- Τίτλος σελίδας -->
+      <header class="checkout-header">
+
+        <a routerLink="/cart" class="back-link">
+          ← Επιστροφή στο καλάθι
+        </a>
+
+        <h1>Ολοκλήρωση παραγγελίας</h1>
+
+        <p>
+          Συμπληρώστε τα στοιχεία σας για να
+          ολοκληρώσετε την παραγγελία.
+        </p>
+
+      </header>
+
+      <form
+        [formGroup]="checkoutForm"
+        (ngSubmit)="submitOrder()"
+        class="checkout-layout"
+      >
+
+        <!-- Αριστερή στήλη -->
+        <div class="checkout-main">
+
+          <section class="checkout-card">
+
+            <div class="section-heading">
+              <span class="section-number">1</span>
+              <h2>Προσωπικά στοιχεία</h2>
+            </div>
+
+            <div class="form-grid">
+
+              <!-- Όνομα -->
+              <div class="form-group">
+
+                <label for="firstName">Όνομα *</label>
+
+                <input
+                  id="firstName"
+                  type="text"
+                  formControlName="firstName"
+                  placeholder="Το όνομά σας"
+                >
+
+                @if (
+                  checkoutForm.controls.firstName.touched &&
+                  checkoutForm.controls.firstName.invalid
+                ) {
+                  <small class="error-message">
+                    Το όνομα πρέπει να έχει τουλάχιστον 2 χαρακτήρες.
+                  </small>
+                }
+
+              </div>
+
+              <!-- Επώνυμο -->
+              <div class="form-group">
+
+                <label for="lastName">Επώνυμο *</label>
+
+                <input
+                  id="lastName"
+                  type="text"
+                  formControlName="lastName"
+                  placeholder="Το επώνυμό σας"
+                >
+
+                @if (
+                  checkoutForm.controls.lastName.touched &&
+                  checkoutForm.controls.lastName.invalid
+                ) {
+                  <small class="error-message">
+                    Το επώνυμο πρέπει να έχει τουλάχιστον 2 χαρακτήρες.
+                  </small>
+                }
+
+              </div>
+
+              <!-- Email -->
+              <div class="form-group">
+
+                <label for="email">Email *</label>
+
+                <input
+                  id="email"
+                  type="email"
+                  formControlName="email"
+                  placeholder="example@email.com"
+                >
+
+                @if (
+                  checkoutForm.controls.email.touched &&
+                  checkoutForm.controls.email.invalid
+                ) {
+                  <small class="error-message">
+                    Συμπληρώστε ένα έγκυρο email.
+                  </small>
+                }
+
+              </div>
+
+              <!-- Τηλέφωνο -->
+              <div class="form-group">
+
+                <label for="phone">Τηλέφωνο *</label>
+
+                <input
+                  id="phone"
+                  type="tel"
+                  formControlName="phone"
+                  placeholder="6912345678"
+                  maxlength="10"
+                >
+
+                @if (
+                  checkoutForm.controls.phone.touched &&
+                  checkoutForm.controls.phone.invalid
+                ) {
+                  <small class="error-message">
+                    Το τηλέφωνο πρέπει να έχει 10 ψηφία.
+                  </small>
+                }
+
+              </div>
+
+            </div>
+
+          </section>
+
+          <!-- Διεύθυνση αποστολής -->
+          <section class="checkout-card">
+
+            <div class="section-heading">
+              <span class="section-number">2</span>
+              <h2>Στοιχεία αποστολής</h2>
+            </div>
+
+            <div class="form-grid">
+
+              <div class="form-group full-width">
+
+                <label for="adress">Διεύθυνση *</label>
+
+                <input
+                  id="adress"
+                  type="text"
+                  formControlName="adress"
+                  placeholder="Οδός και αριθμός"
+                >
+
+                @if (
+                  checkoutForm.controls.adress.touched &&
+                  checkoutForm.controls.adress.invalid
+                ) {
+                  <small class="error-message">
+                    Η διεύθυνση πρέπει να έχει τουλάχιστον 5 χαρακτήρες.
+                  </small>
+                }
+
+              </div>
+
+              <div class="form-group">
+
+                <label for="city">Πόλη *</label>
+
+                <input
+                  id="city"
+                  type="text"
+                  formControlName="city"
+                  placeholder="Θεσσαλονίκη"
+                >
+
+                @if (
+                  checkoutForm.controls.city.touched &&
+                  checkoutForm.controls.city.invalid
+                ) {
+                  <small class="error-message">
+                    Συμπληρώστε την πόλη σας.
+                  </small>
+                }
+
+              </div>
+
+              <div class="form-group">
+
+                <label for="postalCode">Ταχυδρομικός κώδικας *</label>
+
+                <input
+                  id="postalCode"
+                  type="text"
+                  formControlName="postalCode"
+                  placeholder="54622"
+                  maxlength="5"
+                >
+
+                @if (
+                  checkoutForm.controls.postalCode.touched &&
+                  checkoutForm.controls.postalCode.invalid
+                ) {
+                  <small class="error-message">
+                    Ο ταχυδρομικός κώδικας πρέπει να έχει 5 ψηφία.
+                  </small>
+                }
+
+              </div>
+
+            </div>
+
+          </section>
+
+          <!-- Τρόπος πληρωμής -->
+          <section class="checkout-card">
+
+            <div class="section-heading">
+              <span class="section-number">3</span>
+              <h2>Τρόπος πληρωμής</h2>
+            </div>
+
+            <div class="payment-methods">
+
+              <label class="payment-option">
+
+                <input
+                  type="radio"
+                  formControlName="paymentMethod"
+                  value="cash"
+                >
+
+                <span class="payment-content">
+                  <strong>Αντικαταβολή</strong>
+                  <small>
+                    Πληρωμή κατά την παραλαβή της παραγγελίας
+                  </small>
+                </span>
+
+              </label>
+
+              <label class="payment-option">
+
+                <input
+                  type="radio"
+                  formControlName="paymentMethod"
+                  value="bank"
+                >
+
+                <span class="payment-content">
+                  <strong>Τραπεζική κατάθεση</strong>
+                  <small>
+                    Πληρωμή μέσω τραπεζικού λογαριασμού
+                  </small>
+                </span>
+
+              </label>
+
+            </div>
+
+          </section>
+
+          <!-- Σημειώσεις -->
+          <section class="checkout-card">
+
+            <div class="section-heading">
+              <span class="section-number">4</span>
+              <h2>Σημειώσεις παραγγελίας</h2>
+            </div>
+
+            <div class="form-group">
+
+              <label for="notes">
+                Πρόσθετες πληροφορίες (προαιρετικό)
+              </label>
+
+              <textarea
+                id="notes"
+                formControlName="notes"
+                rows="4"
+                placeholder="Οδηγίες παράδοσης ή άλλα σχόλια..."
+              ></textarea>
+
+            </div>
+
+          </section>
+
+        </div>
+
+        <!-- Δεξιά στήλη -->
+        <aside class="checkout-sidebar">
+
+          <section class="checkout-card order-summary">
+
+            <h2>Η παραγγελία σας</h2>
+
+            <div class="summary-products">
+
+              @for (item of cartService.items(); track $index) {
+
+                <div class="summary-product">
+
+                  <div class="product-info">
+
+                    <span class="product-name">
+                      {{ item.product.name }}
+                    </span>
+
+                    <small>
+                      Ποσότητα: {{ item.quantity }}
+                    </small>
+
+                  </div>
+
+                  <strong>
+                    {{
+                      (item.product.salePrice ?? item.product.price)
+                      * item.quantity
+                      | currency:'EUR':'symbol':'1.2-2':'el-GR'
+                    }}
+                  </strong>
+
+                </div>
+
+              }
+
+            </div>
+
+            <div class="summary-divider"></div>
+
+            <div class="summary-row">
+
+              <span>Υποσύνολο</span>
+
+              <strong>
+                {{
+                  cartService.subtotal()
+                  | currency:'EUR':'symbol':'1.2-2':'el-GR'
+                }}
+              </strong>
+
+            </div>
+
+            <div class="summary-row">
+
+              <span>Μεταφορικά</span>
+
+              <span class="shipping-note">
+                Δεν υπολογίζονται
+              </span>
+
+            </div>
+
+            <div class="summary-divider"></div>
+
+            <div class="summary-total">
+
+              <span>Σύνολο</span>
+
+              <strong>
+                {{
+                  cartService.subtotal()
+                  | currency:'EUR':'symbol':'1.2-2':'el-GR'
+                }}
+              </strong>
+
+            </div>
+
+            <!-- Αποδοχή όρων -->
+            <div class="terms-container">
+
+              <label class="terms-label">
+
+                <input
+                  type="checkbox"
+                  formControlName="acceptTerms"
+                >
+
+                <span>
+                  Αποδέχομαι τους όρους και τις
+                  προϋποθέσεις της παραγγελίας.
+                </span>
+
+              </label>
+
+              @if (
+                checkoutForm.controls.acceptTerms.touched &&
+                checkoutForm.controls.acceptTerms.invalid
+              ) {
+                <small class="error-message">
+                  Πρέπει να αποδεχτείτε τους όρους.
+                </small>
+              }
+
+            </div>
+
+            <button
+              type="submit"
+              class="primary-btn order-button"
+              [disabled]="cartService.items().length === 0"
+            >
+              Ολοκλήρωση παραγγελίας
+            </button>
+
+            <p class="secure-message">
+              Τα στοιχεία σας χρησιμοποιούνται
+              για την εξυπηρέτηση της παραγγελίας.
+            </p>
+
+          </section>
+
+        </aside>
+
+      </form>
+
+    }
+
+  </div>
+
+</div>

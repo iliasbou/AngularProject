@@ -1,0 +1,98 @@
+/* =========================
+   GLOBAL RESET
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* =========================
+   HTML / BODY
+========================= */
+
+html {
+    width: 100%;
+    min-height: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+
+    margin: 0;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    background-color: #ffffff;
+    color: #111111;
+
+    overflow-x: hidden;
+}
+
+
+/* =========================
+   ANGULAR ROOT
+========================= */
+
+app-root {
+    display: block;
+
+    width: 100%;
+    min-height: 100vh;
+}
+
+
+/* =========================
+   LINKS
+========================= */
+
+a {
+    color: inherit;
+}
+
+
+/* =========================
+   IMAGES
+========================= */
+
+img {
+    display: block;
+
+    max-width: 100%;
+    height: auto;
+}
+
+
+/* =========================
+   FORM ELEMENTS
+========================= */
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+
+/* =========================
+   BUTTONS
+========================= */
+
+button {
+    cursor: pointer;
+}
+
+
+/* =========================
+   LISTS
+========================= */
+
+ul,
+ol {
+    list-style: none;
+}

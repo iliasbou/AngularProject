@@ -1,0 +1,137 @@
+<section class="shop-hero">
+  <div class="container">
+    <p>Νέα Συλλογή 2026</p>
+
+    <h1>{{ pageTitle() }}</h1>
+
+    <p>{{ pageDescription() }}</p>
+  </div>
+</section>
+
+<section class="shop-content">
+  <div class="container">
+    <div class="filters">
+      <!-- Φίλτρο συλλογής -->
+      @if (!isGenderPage()) {
+        <div class="filter-group">
+          <h2 class="filter-title">Συλλογή</h2>
+
+          <div class="filter-buttons">
+            <button
+              type="button"
+              class="filter-button"
+              [class.active]="selectedGender() === 'all'"
+              (click)="selectGender('all')">
+              Όλα
+            </button>
+
+            <button
+              type="button"
+              class="filter-button"
+              [class.active]="selectedGender() === 'men'"
+              (click)="selectGender('men')">
+              Ανδρικά
+            </button>
+
+            <button
+              type="button"
+              class="filter-button"
+              [class.active]="selectedGender() === 'women'"
+              (click)="selectGender('women')">
+              Γυναικεία
+            </button>
+
+            <button
+              type="button"
+              class="filter-button"
+              [class.active]="selectedGender() === 'unisex'"
+              (click)="selectGender('unisex')">
+              Unisex
+            </button>
+          </div>
+        </div>
+      }
+
+      <!-- Φίλτρο κατηγορίας -->
+      <div class="filter-group">
+        <h2 class="filter-title">Κατηγορία</h2>
+
+        <div class="filter-buttons">
+          <button
+            type="button"
+            class="filter-button"
+            [class.active]="selectedCategory() === 'all'"
+            (click)="selectCategory('all')">
+            Όλες
+          </button>
+
+          @for (category of categories(); track category) {
+            <button
+              type="button"
+              class="filter-button"
+              [class.active]="selectedCategory() === category"
+              (click)="selectCategory(category)">
+              {{ category }}
+            </button>
+          }
+        </div>
+      </div>
+
+      <!-- Καθαρισμός φίλτρων -->
+      @if (
+        selectedCategory() !== 'all' ||
+        (!isGenderPage() && selectedGender() !== 'all')
+      ) {
+        <button
+          type="button"
+          class="clear-button"
+          (click)="clearFilters()">
+          Καθαρισμός φίλτρων
+        </button>
+      }
+    </div>
+
+    <!-- Αριθμός αποτελεσμάτων -->
+    <div class="results-header">
+      <p class="results-count">
+        {{ filteredProducts().length }}
+
+        @if (filteredProducts().length === 1) {
+          προϊόν
+        } @else {
+          προϊόντα
+        }
+      </p>
+    </div>
+
+    <!-- Κατάσταση φόρτωσης και λίστα προϊόντων -->
+    @if (isLoading()) {
+      <p>Φόρτωση προϊόντων...</p>
+    } @else if (loadError()) {
+      <p>Δεν ήταν δυνατή η φόρτωση των προϊόντων.</p>
+    } @else if (filteredProducts().length > 0) {
+      <div class="products-grid">
+        @for (product of filteredProducts(); track product.id) {
+          <app-product-card [product]="product"></app-product-card>
+        }
+      </div>
+    } @else {
+      <div class="empty-results">
+        <span class="empty-icons">&times;</span>
+
+        <h2>Δεν βρέθηκαν προϊόντα!</h2>
+
+        <p>
+          Δεν υπάρχει προϊόν που να συμφωνεί με τα φίλτρα που επέλεξες.
+        </p>
+
+        <button
+          type="button"
+          class="reset-button"
+          (click)="clearFilters()">
+          Καθαρισμός φίλτρων
+        </button>
+      </div>
+    }
+  </div>
+</section>

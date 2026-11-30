@@ -1,0 +1,381 @@
+
+[
+  {
+    "id": 1,
+    "name": "Oversized Basic T-Shirt",
+    "slug": "oversized-basic-t-shirt",
+    "shortDescription": "Βαμβακερό oversized T-shirt με χαλαρή εφαρμογή.",
+    "description": "Μοντέρνο oversized T-shirt από απαλό βαμβακερό ύφασμα, ιδανικό για καθημερινές εμφανίσεις.",
+    "price": 29.99,
+    "salePrice": 24.90,
+    "category": "T-Shirts",
+    "gender": "unisex",
+    "images": [
+      {
+        "id": 1,
+        "url": "images/products/oversized-basic-t-shirt.jpg",
+        "alt": "Oversized basic T-shirt",
+        "primary": true
+      }
+    ],
+    "variants": [
+      { "id": 1, "sku": "TSH-BLK-S", "size": "S", "color": "Μαύρο", "colorCode": "#111111", "stock": 7 },
+      { "id": 2, "sku": "TSH-WHT-S", "size": "S", "color": "Λευκό", "colorCode": "#ffffff", "stock": 7 },
+      { "id": 3, "sku": "TSH-BLK-M", "size": "M", "color": "Μαύρο", "colorCode": "#111111", "stock": 12 },
+      { "id": 4, "sku": "TSH-BLK-L", "size": "L", "color": "Μαύρο", "colorCode": "#111111", "stock": 5 },
+      { "id": 5, "sku": "TSH-WHT-M", "size": "M", "color": "Λευκό", "colorCode": "#ffffff", "stock": 4 }
+    ],
+    "featured": true,
+    "active": true
+  },
+  {
+    "id": 2,
+    "name": "Essential White T-Shirt",
+    "slug": "essential-white-t-shirt",
+    "shortDescription": "Κλασικό λευκό T-shirt από 100% βαμβάκι.",
+    "description": "Διαχρονικό λευκό T-shirt με άνετη γραμμή και ανθεκτικό βαμβακερό ύφασμα.",
+    "price": 22.90,
+    "salePrice": 22.90,
+    "category": "T-Shirts",
+    "gender": "men",
+    "images": [
+      {
+        "id": 2,
+        "url": "images/products/essential-white-t-shirt.jpg",
+        "alt": "Λευκό ανδρικό T-shirt",
+        "primary": true
+      }
+    ],
+    "variants": [
+      { "id": 6, "sku": "EWT-WHT-M", "size": "M", "color": "Λευκό", "colorCode": "#ffffff", "stock": 10 },
+      { "id": 7, "sku": "EWT-WHT-L", "size": "L", "color": "Λευκό", "colorCode": "#ffffff", "stock": 8 }
+    ],
+    "featured": false,
+    "active": true
+  },
+  {
+    "id": 3,
+    "name": "Urban Black T-Shirt",
+    "slug": "urban-black-t-shirt",
+    "shortDescription": "Μαύρο T-shirt με καθαρό urban χαρακτήρα.",
+    "description": "Minimal μαύρο T-shirt με κανονική εφαρμογή και μαλακή υφή για όλες τις ώρες.",
+    "price": 27.50,
+    "salePrice": 27.50,
+    "category": "T-Shirts",
+    "gender": "men",
+    "images": [
+      {
+        "id": 3,
+        "url": "images/products/urban-black-t-shirt.jpg",
+        "alt": "Μαύρο urban T-shirt",
+        "primary": true
+      }
+    ],
+    "variants": [
+      { "id": 8, "sku": "UBT-BLK-S", "size": "S", "color": "Μαύρο", "colorCode": "#111111", "stock": 6 },
+      { "id": 9, "sku": "UBT-BLK-M", "size": "M", "color": "Μαύρο", "colorCode": "#111111", "stock": 11 }
+    ],
+    "featured": true,
+    "active": true
+  },
+  {
+    "id": 4,
+    "name": "Classic Grey Hoodie",
+    "slug": "classic-grey-hoodie",
+    "shortDescription": "Ζεστό γκρι hoodie με κουκούλα και τσέπη kangaroo.",
+    "description": "Άνετο φούτερ με απαλή εσωτερική επένδυση, ρυθμιζόμενη κουκούλα και rib τελειώματα.",
+    "price": 54.90,
+    "salePrice": 46.90,
+    "category": "Hoodies",
+    "gender": "unisex",
+    "images": [
+      {
+        "id": 4,
+        "url": "images/products/classic-grey-hoodie.jpg",
+        "alt": "Γκρι hoodie με κουκούλα",
+        "primary": true
+      }
+    ],
+    "variants": [
+      { "id": 10, "sku": "CGH-GRY-M", "size": "M", "color": "Γκρι", "colorCode": "#808080", "stock": 9 },
+      { "id": 11, "sku": "CGH-GRY-L", "size": "L", "color": "Γκρι", "colorCode": "#808080", "stock": 7 }
+    ],
+    "featured": true,
+    "active": true
+  },
+  {
+    "id": 5,
+    "name": "Midnight Zip Hoodie",
+    "slug": "midnight-zip-hoodie",
+    "shortDescription": "Μαύρο hoodie με φερμουάρ για εύκολο layering.",
+    "description": "Πρακτικό zip hoodie από βαμβακερό μείγμα, με δύο πλαϊνές τσέπες και minimal σχεδιασμό.",
+    "price": 59.90,
+    "salePrice": 59.90,
+    "category": "Hoodies",
+    "gender": "men",
+    "images": [
+      {
+        "id": 5,
+        "url": "images/products/midnight-zip-hoodie.jpg",
+        "alt": "Μαύρο hoodie με φερμουάρ",
+        "primary": true
+      }
+    ],
+    "variants": [
+      { "id": 12, "sku": "MZH-BLK-M", "size": "M", "color": "Μαύρο", "colorCode": "#111111", "stock": 5 },
+      { "id": 13, "sku": "MZH-BLK-XL", "size": "XL", "color": "Μαύρο", "colorCode": "#111111", "stock": 4 }
+    ],
+    "featured": false,
+    "active": true
+  },
+  {
+    "id": 6,
+    "name": "Sand Crewneck Sweatshirt",
+    "slug": "sand-crewneck-sweatshirt",
+    "shortDescription": "Μπεζ φούτερ λαιμόκοψης σε relaxed γραμμή.",
+    "description": "Καθημερινό crewneck sweatshirt σε ουδέτερη απόχρωση, ιδανικό για κομψά casual σύνολα.",
+    "price": 44.90,
+    "salePrice": 44.90,
+    "category": "Sweatshirts",
+    "gender": "unisex",
+    "images": [
+      {
+        "id": 6,
+        "url": "images/products/sand-crewneck-sweatshirt.jpg",
+        "alt": "Μπεζ crewneck sweatshirt",
+        "primary": true
+      }
+    ],
+    "variants": [
+      { "id": 14, "sku": "SCS-BGE-S", "size": "S", "color": "Μπεζ", "colorCode": "#d8c3a5", "stock": 8 },
+      { "id": 15, "sku": "SCS-BGE-M", "size": "M", "color": "Μπεζ", "colorCode": "#d8c3a5", "stock": 10 }
+    ],
+    "featured": true,
+    "active": true
+  },
+  {
+    "id": 7,
+    "name": "Indigo Straight Jeans",
+    "slug": "indigo-straight-jeans",
+    "shortDescription": "Μπλε jean παντελόνι με ίσια γραμμή.",
+    "description": "Κλασικό πεντάτσεπο jean από ανθεκτικό denim, σχεδιασμένο για άνεση και καθημερινή χρήση.",
+    "price": 64.90,
+    "salePrice": 64.90,
+    "category": "Jeans",
+    "gender": "men",
+    "images": [
+      {
+        "id": 7,
+        "url": "images/products/indigo-straight-jeans.jpg",
+        "alt": "Μπλε straight fit jeans",
+        "primary": true
+      }
+    ],
+    "variants": [
+      { "id": 16, "sku": "ISJ-BLU-32", "size": "32", "color": "Μπλε", "colorCode": "#334e68", "stock": 6 },
+      { "id": 17, "sku": "ISJ-BLU-34", "size": "34", "color": "Μπλε", "colorCode": "#334e68", "stock": 9 }
+    ],
+    "featured": false,
+    "active": true
+  },
+  {
+    "id": 8,
+    "name": "High-Waist Mom Jeans",
+    "slug": "high-waist-mom-jeans",
+    "shortDescription": "Ψηλόμεσο γυναικείο jean σε mom εφαρμογή.",
+    "description": "Άνετο ψηλόμεσο jean με vintage αισθητική και ελαφρώς στενότερο τελείωμα στον αστράγαλο.",
+    "price": 69.90,
+    "salePrice": 59.90,
+    "category": "Jeans",
+    "gender": "women",
+    "images": [
+      {
+        "id": 8,
+        "url": "images/products/high-waist-mom-jeans.jpg",
+        "alt": "Γυναικείο ψηλόμεσο mom jeans",
+        "primary": true
+      }
+    ],
+    "variants": [
+      { "id": 18, "sku": "HMJ-BLU-26", "size": "26", "color": "Μπλε", "colorCode": "#59788e", "stock": 7 },
+      { "id": 19, "sku": "HMJ-BLU-28", "size": "28", "color": "Μπλε", "colorCode": "#59788e", "stock": 5 }
+    ],
+    "featured": true,
+    "active": true
+  },
+  {
+    "id": 9,
+    "name": "Vintage Denim Jacket",
+    "slug": "vintage-denim-jacket",
+    "shortDescription": "Denim jacket με αυθεντική vintage όψη.",
+    "description": "Διαχρονικό denim jacket με μεταλλικά κουμπιά, τσέπες στο στήθος και άνετη εφαρμογή.",
+    "price": 79.90,
+    "salePrice": 79.90,
+    "category": "Jackets",
+    "gender": "unisex",
+    "images": [
+      {
+        "id": 9,
+        "url": "images/products/vintage-denim-jacket.jpg",
+        "alt": "Vintage μπλε denim jacket",
+        "primary": true
+      }
+    ],
+    "variants": [
+      { "id": 20, "sku": "VDJ-BLU-M", "size": "M", "color": "Denim μπλε", "colorCode": "#4f6d7a", "stock": 5 },
+      { "id": 21, "sku": "VDJ-BLU-L", "size": "L", "color": "Denim μπλε", "colorCode": "#4f6d7a", "stock": 3 }
+    ],
+    "featured": true,
+    "active": true
+  },
+  {
+    "id": 10,
+    "name": "Black Biker Jacket",
+    "slug": "black-biker-jacket",
+    "shortDescription": "Μαύρο biker jacket με δυναμική εμφάνιση.",
+    "description": "Statement biker jacket με ασύμμετρο κλείσιμο, μεταλλικές λεπτομέρειες και μοντέρνα εφαρμογή.",
+    "price": 119.90,
+    "salePrice": 99.90,
+    "category": "Jackets",
+    "gender": "women",
+    "images": [
+      {
+        "id": 10,
+        "url": "images/products/black-biker-jacket.jpg",
+        "alt": "Μαύρο γυναικείο biker jacket",
+        "primary": true
+      }
+    ],
+    "variants": [
+      { "id": 22, "sku": "BBJ-BLK-S", "size": "S", "color": "Μαύρο", "colorCode": "#111111", "stock": 4 },
+      { "id": 23, "sku": "BBJ-BLK-M", "size": "M", "color": "Μαύρο", "colorCode": "#111111", "stock": 6 }
+    ],
+    "featured": true,
+    "active": true
+  },
+  {
+    "id": 11,
+    "name": "Everyday Chino Pants",
+    "slug": "everyday-chino-pants",
+    "shortDescription": "Chino παντελόνι για smart-casual εμφανίσεις.",
+    "description": "Ελαστικό chino με καθαρή γραμμή, άνετη μέση και ευέλικτο σχεδιασμό για γραφείο ή βόλτα.",
+    "price": 57.90,
+    "salePrice": 57.90,
+    "category": "Pants",
+    "gender": "men",
+    "images": [
+      {
+        "id": 11,
+        "url": "images/products/everyday-chino-pants.jpg",
+        "alt": "Ανδρικό chino παντελόνι",
+        "primary": true
+      }
+    ],
+    "variants": [
+      { "id": 24, "sku": "ECP-KHA-32", "size": "32", "color": "Χακί", "colorCode": "#a28b64", "stock": 8 },
+      { "id": 25, "sku": "ECP-NVY-34", "size": "34", "color": "Μπλε navy", "colorCode": "#1f2a44", "stock": 6 }
+    ],
+    "featured": false,
+    "active": true
+  },
+  {
+    "id": 12,
+    "name": "Minimal White Sneakers",
+    "slug": "minimal-white-sneakers",
+    "shortDescription": "Λευκά sneakers με καθαρό minimal design.",
+    "description": "Ελαφριά καθημερινά sneakers με μαλακό πάτο και ευέλικτη αντιολισθητική σόλα.",
+    "price": 74.90,
+    "salePrice": 74.90,
+    "category": "Shoes",
+    "gender": "unisex",
+    "images": [
+      {
+        "id": 12,
+        "url": "images/products/minimal-white-sneakers.jpg",
+        "alt": "Λευκά minimal sneakers",
+        "primary": true
+      }
+    ],
+    "variants": [
+      { "id": 26, "sku": "MWS-WHT-40", "size": "40", "color": "Λευκό", "colorCode": "#ffffff", "stock": 5 },
+      { "id": 27, "sku": "MWS-WHT-42", "size": "42", "color": "Λευκό", "colorCode": "#ffffff", "stock": 7 }
+    ],
+    "featured": true,
+    "active": true
+  },
+  {
+    "id": 13,
+    "name": "Retro Runner Sneakers",
+    "slug": "retro-runner-sneakers",
+    "shortDescription": "Sneakers με retro running αισθητική.",
+    "description": "Άνετα sneakers με συνδυασμό υλικών, ενισχυμένη σόλα και σχεδιασμό εμπνευσμένο από τα 90s.",
+    "price": 89.90,
+    "salePrice": 79.90,
+    "category": "Shoes",
+    "gender": "unisex",
+    "images": [
+      {
+        "id": 13,
+        "url": "images/products/retro-runner-sneakers.jpg",
+        "alt": "Retro runner sneakers",
+        "primary": true
+      }
+    ],
+    "variants": [
+      { "id": 28, "sku": "RRS-GRY-39", "size": "39", "color": "Γκρι", "colorCode": "#8c8c8c", "stock": 4 },
+      { "id": 29, "sku": "RRS-GRY-43", "size": "43", "color": "Γκρι", "colorCode": "#8c8c8c", "stock": 6 }
+    ],
+    "featured": false,
+    "active": true
+  },
+  {
+    "id": 14,
+    "name": "Canvas City Backpack",
+    "slug": "canvas-city-backpack",
+    "shortDescription": "Ανθεκτικό backpack για πόλη και καθημερινές μετακινήσεις.",
+    "description": "Canvas σακίδιο με θήκη laptop, ενισχυμένους ιμάντες και οργανωμένες εσωτερικές τσέπες.",
+    "price": 49.90,
+    "salePrice": 49.90,
+    "category": "Accessories",
+    "gender": "unisex",
+    "images": [
+      {
+        "id": 14,
+        "url": "images/products/canvas-city-backpack.jpg",
+        "alt": "Canvas σακίδιο πόλης",
+        "primary": true
+      }
+    ],
+    "variants": [
+      { "id": 30, "sku": "CCB-OLV-OS", "size": "One Size", "color": "Λαδί", "colorCode": "#606c38", "stock": 9 },
+      { "id": 31, "sku": "CCB-BLK-OS", "size": "One Size", "color": "Μαύρο", "colorCode": "#111111", "stock": 5 }
+    ],
+    "featured": true,
+    "active": true
+  },
+  {
+    "id": 15,
+    "name": "Classic Baseball Cap",
+    "slug": "classic-baseball-cap",
+    "shortDescription": "Καπέλο baseball με ρυθμιζόμενο κλείσιμο.",
+    "description": "Βαμβακερό καπέλο έξι φύλλων με κυρτό γείσο και μεταλλικό ρυθμιστή στο πίσω μέρος.",
+    "price": 19.90,
+    "salePrice": 19.90,
+    "category": "Accessories",
+    "gender": "unisex",
+    "images": [
+      {
+        "id": 15,
+        "url": "images/products/classic-baseball-cap.jpg",
+        "alt": "Κλασικό καπέλο baseball",
+        "primary": true
+      }
+    ],
+    "variants": [
+      { "id": 32, "sku": "CBC-BLK-OS", "size": "One Size", "color": "Μαύρο", "colorCode": "#111111", "stock": 12 },
+      { "id": 33, "sku": "CBC-BGE-OS", "size": "One Size", "color": "Μπεζ", "colorCode": "#d8c3a5", "stock": 8 }
+    ],
+    "featured": false,
+    "active": true
+  }
+]

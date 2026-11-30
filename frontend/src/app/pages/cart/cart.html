@@ -1,0 +1,299 @@
+
+<main class="cart-page">
+    <div class="cart-container">
+
+        <div class="cart-heading">
+            <div>
+                <p class="cart-eyebrow">
+                    Η παραγγελία σου
+                </p>
+
+                <h1>Καλάθι αγορών</h1>
+            </div>
+
+            @if (cartService.items().length > 0) {
+                <button
+                    type="button"
+                    class="clear-cart-button"
+                    (click)="clearCart()"
+                >
+                    Άδειασμα Καλαθιού
+                </button>
+            }
+        </div>
+
+        @if (cartService.items().length === 0) {
+
+            <section class="empty-cart">
+
+                <div class="empty-cart-icon">
+                    ❤️
+                </div>
+
+                <h2>
+                    Το καλάθι σου είναι άδειο
+                </h2>
+
+                <p>
+                    Δεν έχεις προσθέσει ακόμη κάποιο προϊόν.
+                </p>
+
+                <a
+                    routerLink="/products"
+                    class="continue-shopping-Link"
+                >
+                    Συνέχισε τις αγορές
+                </a>
+
+            </section>
+
+        } @else {
+
+            <div class="cart-layout">
+
+                <section class="cart-items">
+
+                    @for (
+                        item of cartService.items();
+                        track item.variant.id
+                    ) {
+
+                        <article class="cart-item">
+
+                            <a
+                                class="cart-item-image"
+                                [routerLink]="[
+                                    '/products',
+                                    item.product.slug
+                                ]"
+                            >
+
+                                @if (getProductImage(item)) {
+
+                                    <img
+                                        [src]="getProductImage(item)"
+                                        [alt]="item.product.name"
+                                    >
+
+                                } @else {
+
+                                    <div class="image-placeholder">
+                                        Χωρίς Εικόνα
+                                    </div>
+
+                                }
+
+                            </a>
+
+                            <div class="cart-item-information">
+
+                                <p class="cart-item-category">
+                                    {{ item.product.category }}
+                                </p>
+
+                                <h2>
+                                    <a
+                                        [routerLink]="[
+                                            '/products',
+                                            item.product.slug
+                                        ]"
+                                    >
+                                        {{ item.product.name }}
+                                    </a>
+                                </h2>
+
+                                <div class="vartiant-details">
+
+                                    <p>
+                                        <strong>Χρώμα: </strong>
+
+                                        <span
+                                            class="variant-color"
+                                            [style.backgroundColor]="item.variant.colorCode"
+                                        >
+                                            {{ item.variant.color }}
+                                        </span>
+                                    </p>
+
+                                    <p>
+                                        <strong>Μέγεθος: </strong>
+                                        {{ item.variant.size }}
+                                    </p>
+
+                                    <p>
+                                        <strong>SKU: </strong>
+                                        {{ item.variant.sku }}
+                                    </p>
+
+                                </div>
+
+                                <p class="unit-price">
+
+                                    Τιμή μονάδας:
+
+                                    <strong>
+                                        {{
+                                            getUnitPrice(item)
+                                            | currency:'EUR'
+                                        }}
+                                    </strong>
+
+                                </p>
+
+                            </div>
+
+                            <div class="quantity-section">
+
+                                <p class="quantity-title">
+                                    Ποσότητα
+                                </p>
+
+                                <div class="quantity-controls">
+
+                                    <button
+                                        type="button"
+                                        aria-label="Μείωση ποσότητας"
+                                        (click)="decreaseQuantity(item.variant.id)"
+                                    >
+                                        -
+                                    </button>
+
+                                    <span>
+                                        {{ item.quantity }}
+                                    </span>
+
+                                    <button
+                                        type="button"
+                                        aria-label="Αύξηση ποσότητας"
+                                        [disabled]="item.quantity >= item.variant.stock"
+                                        (click)="increaseQuantity(item.variant.id)"
+                                    >
+                                        +
+                                    </button>
+
+                                </div>
+
+                                <small>
+                                    Διαθέσιμα:
+                                    {{ item.variant.stock }}
+                                </small>
+
+                            </div>
+
+                            <div class="item-total">
+
+                                <p>Σύνολο:</p>
+
+                                <strong>
+                                    {{
+                                        getItemTotal(item)
+                                        | currency:'EUR'
+                                    }}
+                                </strong>
+
+                            </div>
+
+                            <button
+                                type="button"
+                                aria-label="Διαγραφή προϊόντος"
+                                class="remove-item-button"
+                                (click)="removeItem(item.variant.id)"
+                            >
+                                &times;
+                            </button>
+
+                        </article>
+
+                    }
+
+                </section>
+
+                <aside class="cart-summary">
+
+                    <h2>
+                        Σύνοψη παραγγελίας
+                    </h2>
+
+                    <div class="summary-row">
+
+                        <span>
+                            Συνολικά τεμάχια
+                        </span>
+
+                        <strong>
+                            {{ cartService.totalQuantity() }}
+                        </strong>
+
+                    </div>
+
+                    <div class="summary-row">
+
+                        <span>
+                            Υποσύνολο
+                        </span>
+
+                        <strong>
+                            {{
+                                cartService.subtotal()
+                                | currency:'EUR'
+                            }}
+                        </strong>
+
+                    </div>
+
+                    <div class="summary-row">
+
+                        <span>
+                            Μεταφορικά
+                        </span>
+
+                        <strong>
+                            Υπολογίζονται στο checkout
+                        </strong>
+
+                    </div>
+
+                    <div class="summary-divider"></div>
+
+                    <div class="summary-row summary-total">
+
+                        <span>
+                            Σύνολο προϊόντων
+                        </span>
+
+                        <strong>
+                            {{
+                                cartService.subtotal()
+                                | currency:'EUR'
+                            }}
+                        </strong>
+
+                    </div>
+
+                    <p class="summary-note">
+                        Τα μεταφορικά θα υπολογιστούν
+                        κατά την ολοκλήρωση της παραγγελίας.
+                    </p>
+
+                    <a
+                        routerLink="/checkout"
+                        class="checkout-button"
+                    >
+                        Συνέχεια στο ταμείο
+                    </a>
+
+                    <a
+                        routerLink="/products"
+                        class="continue-shopping-button"
+                    >
+                        Συνέχεια αγορών
+                    </a>
+
+                </aside>
+
+            </div>
+
+        }
+
+    </div>
+</main>

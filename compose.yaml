@@ -1,0 +1,13 @@
+name: urbanwear-eshop
+
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: urbanwear
+      POSTGRES_USER: urbanwear
+      POSTGRES_PASSWORD: urbanwear_local
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+volumes:
+  postgres_data:

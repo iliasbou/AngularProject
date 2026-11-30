@@ -1,0 +1,59 @@
+<article>
+    <div class="product-image-wrapper">
+
+        <!-- @if = control flow -->
+        @if (PrimaryImage) { 
+            <a 
+            [routerLink]="['/products', product.slug]"
+            >
+                <img class="product-image" [src]="PrimaryImage.url" [alt]="PrimaryImage.alt">
+            </a>
+        } @else {
+            <div class="image-placeholder">
+                <span>Δεν υπάρχει εικόνα</span>
+            </div>
+        }
+
+        @if (hasDiscount) {
+            <span>-{{ discountPercentage }}%</span>
+        }
+
+        @if (!isAvailable) {
+            <div class="out-of-stock-overflay"> Εξαντλήθηκε</div>
+        }
+
+    </div>
+
+    <div class="product-content">
+        <p class="product-category">
+            {{ product.category }}
+        </p>
+
+        <a class="product-link"
+        [routerLink]="['/products', product.slug]"
+        > 
+            <h3 class="product-name"> {{product.name}} </h3>
+        </a>
+        <p class="product-description"> {{ product.shortDescription }}</p>
+
+
+        <div class="product-footer">
+            <div class="product-prices">
+                <span class="current-price"> {{ currentPrice | currency:'EUR' }} </span>
+
+                @if (hasDiscount) {
+                    <span class="original-price"> {{ product.price | currency:'EUR' }} </span>
+                }
+            </div>
+
+
+            <span class="stock-status" [class.available]="isAvailable" [class.unavailable]="!isAvailable">
+                @if(isAvailable){
+                    Διαθέσιμο
+                } @else {
+                    Εξαντλημένο
+                }
+            </span>
+        </div>
+    </div>
+</article>

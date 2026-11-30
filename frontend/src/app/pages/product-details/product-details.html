@@ -1,0 +1,222 @@
+<main class="product-details-page">
+  @if (isLoading()) {
+    <section class="product-not-found">
+      <h1>Φόρτωση προϊόντος...</h1>
+    </section>
+  } @else if (loadError()) {
+    <section class="product-not-found">
+      <h1>Δεν ήταν δυνατή η φόρτωση του προϊόντος.</h1>
+      <p>Έλεγξε αν υπάρχει και φορτώνει το αρχείο products.json.</p>
+      <a routerLink="/products">Επιστροφή στο κατάστημα</a>
+    </section>
+  } @else if (product(); as productData) {
+    <!-- Breadcrumbs -->
+    <nav class="breadcrumbs">
+      <a routerLink="/">Αρχική</a>
+      <span>/</span>
+      <a routerLink="/products">Κατάστημα</a>
+      <span>/</span>
+      <span>{{ productData.name }}</span>
+    </nav>
+
+    <!-- Product details -->
+    <section class="product-details">
+      <!-- Gallery -->
+      <div class="product-gallery">
+        <div class="main-image-wrapper">
+          @if (hasDiscount) {
+            <span class="discount-badge">
+              -{{ discountPercentage }}%
+            </span>
+          }
+
+          @if (selectedImageUrl()) {
+            <img
+              class="main-image"
+              [src]="selectedImageUrl()"
+              [alt]="productData.name">
+          } @else {
+            <div class="no-image">
+              Δεν υπάρχει εικόνα προϊόντος
+            </div>
+          }
+        </div>
+
+        <!-- Thumbnails -->
+        <div class="thumbnails">
+          @for (image of productData.images; track image.id) {
+            <button
+              type="button"
+              class="thumbnail-button"
+              [class.active]="selectedImageUrl() === image.url"
+              (click)="selectImage(image)"
+              [attr.aria-label]="'Προβολή εικόνας: ' + image.alt">
+
+              <img
+                [src]="image.url"
+                [alt]="image.alt"
+                loading="lazy">
+            </button>
+          }
+        </div>
+      </div>
+
+      <!-- Product information -->
+      <div class="product-info">
+        <p class="product-category">
+          {{ productData.category }}
+        </p>
+
+        <h1 class="product-title">
+          {{ productData.name }}
+        </h1>
+
+        <p class="product-description">
+          {{ productData.description }}
+        </p>
+
+        <!-- Price -->
+        <div class="product-price">
+          <strong class="current-price">
+            {{ currentPrice | currency:'EUR' }}
+          </strong>
+
+          @if (hasDiscount) {
+            <del class="old-price">
+              {{ productData.price | currency:'EUR' }}
+            </del>
+
+            <span class="price-discount">
+              Εξοικονόμηση {{ discountPercentage }}%
+            </span>
+          }
+        </div>
+
+        <div class="product-divider"></div>
+
+        <!-- Color options -->
+        <div class="product-options">
+          <div class="option-heading">
+            <h2>Χρώμα</h2>
+
+            @if (selectedColor()) {
+              <span class="selected-option">
+                {{ selectedColor() }}
+              </span>
+            }
+          </div>
+
+          <div class="color-options">
+            @for (variant of colors; track variant.color) {
+              <button
+                type="button"
+                class="color-button"
+                [class.active]="selectedColor() === variant.color"
+                [attr.aria-label]="'Επιλογή χρώματος ' + variant.color"
+                [attr.aria-pressed]="selectedColor() === variant.color"
+                (click)="selectColor(variant.color)">
+
+                <span
+                  class="color-circle"
+                  [style.backgroundColor]="variant.colorCode">
+                </span>
+
+                <span class="color-name">
+                  {{ variant.color }}
+                </span>
+              </button>
+            }
+          </div>
+        </div>
+
+        <!-- Size options -->
+        <div class="option-group">
+          <div class="option-heading">
+            <h2>Μέγεθος</h2>
+          </div>
+
+          @if (!selectedColor()) {
+            <p class="option-message">
+              Επίλεξε πρώτα ένα χρώμα.
+            </p>
+          }
+
+          <div class="size-options">
+            @for (size of sizes; track size) {
+              <button
+                type="button"
+                class="size-button"
+                [class.active]="selectedSize() === size"
+                [disabled]="!selectedColor() || !isSizeAvailable(size)"
+                [attr.aria-pressed]="selectedSize() === size"
+                (click)="selectSize(size)">
+                {{ size }}
+              </button>
+            }
+          </div>
+        </div>
+
+        <!-- Stock information -->
+        @if (selectedVariant; as variant) {
+          <div class="variant-information">
+            <p class="sku">
+              <strong>Κωδικός:</strong>
+              {{ variant.sku }}
+            </p>
+
+            @if (variant.stock > 0) {
+              <p class="in-stock">
+                <span class="status-dot"></span>
+                Διαθέσιμο: {{ variant.stock }} τεμάχια
+              </p>
+            } @else {
+              <p class="out-of-stock">
+                Εξαντλημένο
+              </p>
+            }
+          </div>
+        }
+
+        <!-- Add to cart -->
+        <button
+          type="button"
+          class="add-to-cart-button"
+          [disabled]="!canAddToCart"
+          (click)="addToCart()">
+
+          @if (canAddToCart) {
+            Προσθήκη στο καλάθι
+          } @else {
+            Επίλεξε διαθέσιμη παραλλαγή
+          }
+        </button>
+
+        <!-- Extra information -->
+        <div class="product-benefits">
+          <div class="benefit-item">
+            <span class="benefit-icon">✓</span>
+            <span>Ασφαλείς αγορές</span>
+          </div>
+
+          <div class="benefit-item">
+            <span class="benefit-icon">✓</span>
+            <span>Ποιοτικά προϊόντα</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  } @else {
+    <!-- Product not found -->
+    <section class="product-not-found">
+      <h1>Το προϊόν δεν βρέθηκε</h1>
+
+      <p>
+        Το προϊόν που αναζητάς δεν υπάρχει ή έχει αφαιρεθεί από το κατάστημα.
+      </p>
+
+      <a routerLink="/products">
+        Επιστροφή στο κατάστημα
+      </a>
+    </section>
+  }
+</main>
